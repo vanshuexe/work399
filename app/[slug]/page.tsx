@@ -1,31 +1,59 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Arrow, CTA } from "@/components/site";
 import QuoteForm from "@/components/quote-form";
 import Projects from "@/components/projects";
 import JobsiteVideos from "@/components/jobsite-videos";
-import { services, images } from "@/lib/content";
+import { ServiceIcon } from "@/components/service-icon";
+import { services } from "@/lib/content";
+import { workPhotoSrc } from "@/lib/work-photos";
 
-const pages: Record<string, { label: string; title: string; accent: string; intro: string }> = {
-  about: { label: "THE PEOPLE BEHIND THE WORK", title: "GROUNDED IN CRAFT.", accent: "BUILT ON CARE.", intro: "We’re Vijay Contracting Ltd. A hands-on interior construction contractor bringing walls, ceilings and complete spaces together." },
-  services: { label: "OUR EXPERTISE", title: "EVERY LAYER.", accent: "EVERY DETAIL.", intro: "From the framework to the final surface, we bring a complete interior construction scope to commercial and residential projects." },
-  projects: { label: "PAST WORK", title: "BUILT ON SITE.", accent: "SEEN UP CLOSE.", intro: "Jobsite photos from past work, showing steel framing, drywall, insulation and exterior sheathing at different stages of construction." },
-  updates: { label: "FROM THE FIELD", title: "WORK IN PROGRESS.", accent: "STORIES TO COME.", intro: "A place for current projects, recently completed work and the latest from Vijay Contracting Ltd." },
-  contact: { label: "LET’S GET TO WORK", title: "YOUR NEXT PROJECT.", accent: "STARTS HERE.", intro: "Have drawings ready or just an idea? Tell us what you’re planning. We’ll start with a conversation and work through the details together." },
-  privacy: { label: "YOUR INFORMATION", title: "A CLEAR APPROACH.", accent: "TO YOUR PRIVACY.", intro: "How we handle the information you share when you enquire about a project." },
+const pages: Record<string, { title: string; intro: string }> = {
+  about: { title: "About SAHNI", intro: "We’re an interior construction crew working on commercial and residential builds and renovations." },
+  services: { title: "Construction services", intro: "Framing, drywall, insulation, ceilings and specialty wall systems. Talk to us about one part of the job or the full interior scope." },
+  projects: { title: "Past work", intro: "Photos and short videos of our work during construction." },
+  updates: { title: "Site updates", intro: "Short clips from our jobsites." },
+  contact: { title: "Request a quote", intro: "Tell us what you’re building, where it is and when you need the work done." },
+  privacy: { title: "Privacy policy", intro: "How we handle the information you share when you enquire about a project." },
 };
 export function generateStaticParams() { return Object.keys(pages).map(slug => ({ slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; return { title: slug.charAt(0).toUpperCase() + slug.slice(1) }; }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const page = pages[slug]; if (!page) notFound();
-  return <><section className={`page-hero section ${slug === "contact" ? "contact-hero" : ""}`}><div className="section-label"><span className="red-dash" />{page.label}</div><h1>{page.title}<br /><span className="muted">{page.accent}</span></h1><p>{page.intro}</p></section>
-    {slug === "services" && <section className="section service-list">{services.map((s, i) => <article id={`service-${i}`} key={s.title}><span className="service-index">0{i + 1}</span><div><span className="eyebrow">{s.category}</span><h2>{s.title}</h2></div><div><p>{s.text}</p><Link className="text-link" href="/contact">Discuss your scope <Arrow diagonal /></Link></div></article>)}</section>}
-    {slug === "about" && <><section className="about-story section"><img src={images.detail} alt="Illustrative architectural interior with carefully finished walls and ceilings" /><div><span className="section-label">THE VIJAY STANDARD</span><h2>QUALITY IS IN<br />WHAT’S UNDERNEATH.</h2><p>A beautiful finish starts long before the final coat. It begins with a carefully set-out frame, the right assembly and people who care about getting the details right.</p><p>Our scope spans steel stud framing, drywall, insulation, finishing, ceiling systems and specialty interior solutions. We work across new construction, renovations, repairs and restoration for commercial and residential spaces.</p><p>Clear communication and a practical, coordinated approach are central to how we work — from understanding your plans to bringing the interior together.</p><Link className="text-link" href="/services">Explore our services <Arrow diagonal /></Link></div></section><section className="values section">{[["01", "THE CRAFT", "Attention where it counts. Careful preparation, precise installation and considered finishing."], ["02", "THE PROCESS", "A clear scope and straightforward conversations that keep your project moving."], ["03", "THE PARTNERSHIP", "Working with owners, builders and project teams toward a shared vision."]].map(([n,t,p]) => <div key={n}><span className="eyebrow">{n} / OUR APPROACH</span><h3>{t}</h3><p>{p}</p></div>)}</section></>}
-    {slug === "projects" && <><JobsiteVideos /><section id="jobsite-gallery" className="section projects-section" aria-label="Past work photo gallery"><Suspense fallback={<p>Loading jobsite photos…</p>}><Projects /></Suspense></section></>}
-    {slug === "updates" && <section className="section"><div className="updates-empty"><span className="status-dot" /><span className="eyebrow">WATCH THIS SPACE</span><h2>GOOD WORK.<br />WORTH SHARING.</h2><p>Our first company updates are on the way. Check back for site progress, completed project features and a closer look at our craft.</p><Link href="/services" className="text-link">Get to know our work <Arrow diagonal /></Link></div></section>}
-    {slug === "contact" && <section className="contact-layout section"><aside><span className="section-label"><span className="red-dash" /> PROJECT ENQUIRIES</span><h2>LET’S TALK<br />DETAILS.</h2><p>Share your scope, location and timeline.<br />We’ll take it from there.</p>{process.env.NEXT_PUBLIC_COMPANY_PHONE && <a className="contact-direct" href={`tel:${process.env.NEXT_PUBLIC_COMPANY_PHONE}`}>{process.env.NEXT_PUBLIC_COMPANY_PHONE}</a>}{process.env.NEXT_PUBLIC_COMPANY_EMAIL && <a className="contact-direct" href={`mailto:${process.env.NEXT_PUBLIC_COMPANY_EMAIL}`}>{process.env.NEXT_PUBLIC_COMPANY_EMAIL}</a>}<div className="contact-aside-block"><span className="eyebrow">PROJECT TYPES</span><p>Commercial & residential<br />New construction & renovations<br />Repairs & restoration</p></div><div className="contact-aside-block"><span className="eyebrow">PROJECT LOCATION</span><p>Include your city in the enquiry.<br />We’ll confirm availability for your area.</p></div></aside><QuoteForm /></section>}
+  return <><section className="section page-hero">
+    <h1>{page.title}</h1><p>{page.intro}</p>
+    {slug === "projects" && <a className="text-link" href="#jobsite-videos-heading">Watch the jobsite videos <Arrow /></a>}
+  </section>
+    {slug === "services" && <section className="section service-list" aria-label="Service details">
+      {services.map((service, i) => <article id={`service-${i}`} key={service.title}>
+        <h2 className="service-label"><ServiceIcon name={service.icon} />{service.title}</h2><p>{service.text}</p>
+      </article>)}
+    </section>}
+    {slug === "about" && <section className="section split-story about-story">
+      <div className="media-frame"><Image src={workPhotoSrc("sahni-crew")} alt="The SAHNI crew in safety vests walking onto a jobsite" fill sizes="(max-width: 800px) 90vw, 45vw" /></div>
+      <div><h2>Working with your project team</h2>
+        <p>We install steel stud framing, drywall, insulation, ceiling systems and specialty wall assemblies. We also take on repairs and restoration work.</p>
+        <p>Share your plans and schedule so we can review the scope and coordinate with the other trades on site.</p>
+        <Link className="text-link" href="/services">See our services <Arrow /></Link>
+      </div>
+    </section>}
+    {slug === "projects" && <>
+      <section id="jobsite-gallery" className="section projects-section" aria-label="Past work photo gallery"><Suspense fallback={<p>Loading jobsite photos…</p>}><Projects /></Suspense></section>
+      <JobsiteVideos />
+    </>}
+    {slug === "updates" && <JobsiteVideos />}
+    {slug === "contact" && <section className="contact-layout section">
+      <QuoteForm />
+      <aside>
+        <h2>What to include</h2>
+        <ul><li>Project address or city</li><li>Work you need priced</li><li>Expected start date or deadline</li><li>Drawings or jobsite photos, if available</li></ul>
+        {process.env.NEXT_PUBLIC_COMPANY_PHONE && <a className="contact-direct" href={`tel:${process.env.NEXT_PUBLIC_COMPANY_PHONE}`}>{process.env.NEXT_PUBLIC_COMPANY_PHONE}</a>}
+        {process.env.NEXT_PUBLIC_COMPANY_EMAIL && <a className="contact-direct" href={`mailto:${process.env.NEXT_PUBLIC_COMPANY_EMAIL}`}>{process.env.NEXT_PUBLIC_COMPANY_EMAIL}</a>}
+      </aside>
+    </section>}
     {slug === "privacy" && <section className="section privacy-copy"><h2>Project enquiry information</h2><p>We collect the name, email address, phone number, project location, description and optional attachments you provide. We use this information to assess your enquiry, communicate with you and prepare project discussions or quotes.</p><h2>Delivery and access</h2><p>Enquiries are delivered to the company by email, and a contact summary may be sent by SMS. Our configured email and SMS service providers process this information to deliver those messages. Please do not upload sensitive personal, medical or financial information.</p><h2>Your choices</h2><p>You can request access, correction or deletion of your enquiry information by contacting us through the contact page. We retain enquiry information only as needed for project communication, business records and applicable legal requirements.</p><Link className="text-link" href="/contact">Contact us <Arrow /></Link></section>}
     {slug !== "contact" && slug !== "privacy" && <CTA />}</>;
 }

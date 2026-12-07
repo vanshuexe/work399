@@ -5,8 +5,7 @@ const clips = [
 
 export default function JobsiteVideos() {
   return <section className="section jobsite-videos" aria-labelledby="jobsite-videos-heading">
-    <div className="section-label"><span className="red-dash" /> FROM THE FIELD</div>
-    <h2 id="jobsite-videos-heading">JOBSITE VIDEOS</h2>
+    <h2 id="jobsite-videos-heading">Jobsite videos</h2>
     <div className="jobsite-video-grid">
       {clips.map(clip => <figure key={clip.id}>
         <video aria-label={`${clip.title} (silent video)`} controls muted playsInline preload="none" width={clip.width} height={clip.height} poster={`/work/${clip.id}.webp`}>

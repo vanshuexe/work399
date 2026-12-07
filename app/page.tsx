@@ -1,31 +1,104 @@
-import Link from "next/link";
 import Image from "next/image";
-import { ActionArrow, Arrow, CTA, ProjectArrow } from "@/components/site";
-import { images, services } from "@/lib/content";
-import { workCategories, workPhotos, workPhotoSrc } from "@/lib/work-photos";
+import Link from "next/link";
+import { Arrow, CTA, ProjectArrow } from "@/components/site";
+import { ServiceIcon } from "@/components/service-icon";
+import { services } from "@/lib/content";
+import { workPhotos, workPhotoSrc } from "@/lib/work-photos";
+
+const featured = ["interior-steel-studs", "exterior-sheathing-facade", "drywall-and-insulation"];
+
+const projectTypes = [
+  { title: "Commercial fit-outs", text: "Steel stud partitions, drywall and suspended ceilings for new layouts and tenant improvements.", icon: "M4 21V8h7V3h9v18M2 21h20M7 11h1m-1 4h1m6-8h3m-3 4h3m-3 4h3m-3 6v-3h3v3" },
+  { title: "Residential work", text: "Interior framing, insulation and drywall for new homes and renovations.", icon: "m3 10 9-7 9 7M5 9v12h14V9m-9 12v-6h4v6" },
+  { title: "Repairs & alterations", text: "Wall and ceiling repairs, changes to existing layouts, and backing or sheathing where the job calls for it.", icon: "M14 6a4 4 0 0 0-5 5l-5 5a2 2 0 0 0 3 3l5-5a4 4 0 0 0 5-5l-3 3-2-2 3-3Z" },
+];
+
+const quoteSteps = [
+  { title: "Send the basics", text: "Tell us the project location, the work you need and your target start date. Attach drawings or site photos if you have them." },
+  { title: "Confirm the scope", text: "We’ll review what you’ve shared and get in touch if we need dimensions, site details or clarification." },
+  { title: "Review the quote", text: "Once the scope is clear, we can put a quote together and discuss timing with you." },
+];
 
 export default function Home() {
   return <>
-    <section className="hero" style={{ backgroundImage: `url("${workPhotoSrc("wide-exterior-framing")}")` }}>
-      <div className="hero-shade" /><div className="hero-content"><div className="eyebrow light"><span className="red-dash" /> VIJAY CONTRACTING LTD.</div><h1>BUILT RIGHT.<br />FROM THE<br /><span>INSIDE OUT.</span></h1><p>Precision in every wall. Purpose in every space.<span className="hero-description-detail"><br />Complete interior construction, from the first<br className="desktop-break" /> stud to the final finish.</span></p><div className="hero-actions"><Link href="/contact" className="button">Build with us <ActionArrow /></Link><Link href="/projects" className="text-link light-link">Explore our work <Arrow /></Link></div></div>
-      <div className="hero-bottom"><span>COMMERCIAL & RESIDENTIAL</span><span className="hero-caption">Curved steel stud framing<small>Jobsite photography · Past work</small></span><a href="#intro" className="scroll-link" aria-label="Scroll to introduction">SCROLL TO EXPLORE <span>↓</span></a></div>
+    <section className="section home-hero">
+      <div className="hero-copy">
+        <p className="eyebrow">Commercial & residential</p>
+        <h1>Framing, drywall &amp; ceilings.</h1>
+        <p>SAHNI Contracting installs interior walls, ceilings and specialty systems for new builds and renovations.</p>
+        <div className="hero-actions">
+          <Link href="/contact" className="button">Request a quote <Arrow /></Link>
+          <Link href="/projects" className="text-link">See our work <Arrow /></Link>
+        </div>
+      </div>
+      <figure className="hero-photo">
+        <div className="media-frame"><Image src={workPhotoSrc("wide-exterior-framing")} alt="Curved steel studs around a building entrance under construction" fill preload sizes="(max-width: 800px) 90vw, (max-width: 1300px) 50vw, 680px" /></div>
+        <figcaption>Curved exterior steel framing <span>Jobsite photo</span></figcaption>
+      </figure>
     </section>
-    <div className="capabilities"><span>STEEL STUD FRAMING</span><i>✳</i><span>DRYWALL & FINISHING</span><i>✳</i><span>ACOUSTIC CEILINGS</span><i>✳</i><span>SPECIALTY INTERIORS</span><i>✳</i></div>
-    <section className="intro section" id="intro"><div className="section-label"><span className="red-dash" /> THE VIJAY STANDARD</div><div className="intro-main"><h2>GOOD SPACES START<br />WITH <span className="muted">GREAT WORK.</span></h2><div className="intro-bottom"><p>Behind every finished space is work you don’t always see — and quality you always feel. At Vijay Contracting Ltd., we bring care, precision and a hands-on approach to walls, ceilings and complete interiors.</p><Link className="text-link" href="/about">Get to know Vijay <Arrow diagonal /></Link></div></div></section>
-    <section className="services section"><div className="section-heading"><div><div className="section-label"><span className="red-dash" /> WHAT WE DO</div><h2>FROM FRAME<br />TO <span className="muted">FINISH.</span></h2></div><div><p>One team. A complete interior scope.<br />The right expertise at every stage.</p><Link className="text-link" href="/services">All our services <ActionArrow /></Link></div></div><div className="service-grid">{services.slice(0, 3).map((service, i) => <Link href={`/services#service-${i}`} className="service-card" key={service.title}><div className="service-card-top"><span>0{i + 1}</span><ServiceDrawing type={i} /></div><h3>{service.title}</h3><p>{service.text}</p><span className="service-link">EXPLORE SERVICE <Arrow diagonal /></span></Link>)}</div><div className="more-services"><span>AND BEYOND</span><p>Insulation <b>·</b> FRP wall systems <b>·</b> IPAC <b>·</b> Plywood & wood blocking <b>·</b> Exterior sheathing</p><Link href="/services" aria-label="Explore more services"><Arrow /></Link></div></section>
-    <section className="work section">
-      <div className="section-heading"><div><div className="section-label"><span className="red-dash" /> FROM OUR JOBSITES</div><h2>THE DETAILS MAKE<br />THE <span className="muted">DIFFERENCE.</span></h2></div><Link className="text-link" href="/projects">See all jobsite photos <Arrow diagonal /></Link></div>
-      <div className="project-grid">
-        {workPhotos.filter(photo => photo.id === "interior-steel-studs" || photo.id === "exterior-sheathing-facade").map((photo, i) => <Link className="project-card" href={`/projects?category=${photo.category}#jobsite-gallery`} key={photo.id}>
-          <div className="project-image"><Image src={workPhotoSrc(photo.id)} alt={photo.alt} fill sizes="(max-width: 520px) 88vw, 50vw" /><span className="image-tag">PAST WORK</span><ProjectArrow /></div>
-          <div className="project-caption"><div><span className="eyebrow">0{i + 1} / {workCategories.find(item => item.id === photo.category)?.label}</span><h3>{photo.title}</h3></div><span>View photos <Arrow /></span></div>
-        </Link>)}
+
+    <section className="section home-services" aria-labelledby="services-heading">
+      <div className="section-heading">
+        <div><p className="eyebrow">What we do</p><h2 id="services-heading">Services</h2></div>
+        <p>We work with builders, project teams and property owners on new construction, renovations and repairs.</p>
+      </div>
+      <ul className="service-directory">
+        {services.map((service, i) => <li key={service.title}><Link href={`/services#service-${i}`}><span className="service-label"><ServiceIcon name={service.icon} />{service.title}</span><Arrow /></Link></li>)}
+      </ul>
+    </section>
+
+    <section className="section home-context" aria-labelledby="project-types-heading">
+      <div className="section-heading">
+        <h2 id="project-types-heading">Types of projects we take on</h2>
+      </div>
+      <div className="context-grid project-types">
+        {projectTypes.map(project => <article key={project.title}>
+          <span className="project-type-icon">
+            <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none">
+              <path d={project.icon} stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <div><h3>{project.title}</h3><p>{project.text}</p></div>
+        </article>)}
       </div>
     </section>
-    <section className="approach"><div className="approach-image" style={{ backgroundImage: `url("${images.detail}")` }}><span>THE WORK BEHIND THE FINISH.</span></div><div className="approach-content"><div className="section-label"><span className="red-dash" /> HOW WE BUILD</div><h2>NO SHORTCUTS.<br />JUST <span>GOOD WORK.</span></h2><p>We believe the way a project gets built matters just as much as the finished result.</p>{[["Care in the craft", "Straight lines. Clean finishes. Attention to the smallest details."], ["Clear from day one", "Honest conversations, a defined scope and practical coordination."], ["Built around your project", "From residential renovations to complete commercial interiors."]].map(([title, text], i) => <div className="principle" key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></div>)}<Link className="text-link light-link" href="/about">Our approach <Arrow diagonal /></Link></div></section>
-    <section className="updates-preview section"><div className="section-label"><span className="red-dash" /> FROM THE FIELD</div><div><h2>THE NEXT CHAPTER<br />IS <span className="muted">TAKING SHAPE.</span></h2><p>Project progress, finishing details and news from the team.<br />Our company updates are coming soon.</p></div><Link className="text-link" href="/updates">Company updates <Arrow diagonal /></Link></section><CTA />
+
+    <section className="work-band" aria-labelledby="work-heading">
+      <div className="section">
+        <div className="section-heading">
+          <div><p className="eyebrow">Past work</p><h2 id="work-heading">From our jobsites</h2></div>
+          <Link className="text-link" href="/projects">All photos and videos <Arrow /></Link>
+        </div>
+        <div className="featured-grid">
+          {featured.map(id => workPhotos.find(photo => photo.id === id)).filter(photo => photo !== undefined).map(photo => <Link className="project-card" href={`/projects?category=${photo.category}#jobsite-gallery`} key={photo.id}>
+            <div className="project-image"><Image src={workPhotoSrc(photo.id)} alt={photo.alt} fill sizes="(max-width: 560px) 90vw, (max-width: 800px) 45vw, 30vw" /><ProjectArrow /></div>
+            <h3>{photo.title}</h3>
+          </Link>)}
+        </div>
+      </div>
+    </section>
+
+    <section className="section split-story">
+      <div className="media-frame"><Image src={workPhotoSrc("sahni-crew")} alt="The SAHNI crew walking into a jobsite" fill sizes="(max-width: 800px) 90vw, 45vw" /></div>
+      <div>
+        <p className="eyebrow">About us</p>
+        <h2>Meet the SAHNI crew</h2>
+        <p>We work from drawings and coordinate our framing, drywall and ceiling work with the other trades on site.</p>
+        <Link className="text-link" href="/about">About SAHNI <Arrow /></Link>
+      </div>
+    </section>
+    <section className="section home-context" aria-labelledby="quote-process-heading">
+      <div className="section-heading">
+        <h2 id="quote-process-heading">How to get a quote</h2>
+      </div>
+      <ol className="context-grid quote-steps">
+        {quoteSteps.map((step, index) => <li key={step.title}>
+          <span aria-hidden="true" className="step-number">{index + 1}.</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>)}
+      </ol>
+    </section>
+    <CTA />
   </>;
-}
-function ServiceDrawing({ type }: { type: number }) {
-  return <svg className="service-drawing" viewBox="0 0 100 75" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1">{type === 0 ? <><path d="M18 65V20L75 5v45L18 65l8 5 58-16V9l-9-4M26 70V25l58-16M18 20l8 5M37 22v45M51 18v45M65 14v45M79 10v46" /><path d="m18 43 8 5 58-16" /></> : type === 1 ? <><path d="M16 62V20L67 5v42L16 62ZM28 67V25L79 10v42L28 67ZM40 72V30L91 15v42L40 72Z" /><path d="m40 30 51-15M64 23v42M40 50l51-15" /></> : <><path d="m9 39 47-28 37 23-47 29L9 39Z M9 32l47-28 37 23-47 29L9 32Z M9 32v7M93 27v7M46 56v7M25 23l37 23M40 13l37 23M22 40l47-28M34 48l47-29" /></>}</g></svg>;
 }

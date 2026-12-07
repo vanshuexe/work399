@@ -24,7 +24,7 @@ function Gallery({ initial }: { initial: Filter }) {
       {photos.map(photo => <article key={photo.id}>
         <a className="project-card" href={workPhotoSrc(photo.id)} aria-label={`View larger photo: ${photo.title}`}>
           <div className="project-image">
-            <Image src={workPhotoSrc(photo.id)} alt={photo.alt} fill sizes="(max-width: 520px) 88vw, 44vw" />
+            <Image src={workPhotoSrc(photo.id)} alt={photo.alt} fill sizes="(max-width: 560px) 90vw, (max-width: 800px) 45vw, (max-width: 1420px) 30vw, 420px" />
             <ProjectArrow />
           </div>
           <div className="portfolio-content">

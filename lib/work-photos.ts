@@ -12,7 +12,7 @@ export const workPhotos = [
   { id: "wide-exterior-framing", category: "framing", title: "Curved exterior framing", alt: "Steel studs wrapping a rounded corner beside a framed opening" },
   { id: "drywall-and-insulation", category: "drywall", title: "Drywall and wall insulation", alt: "Taped drywall seams above exposed insulation along an interior wall" },
   { id: "exterior-sheathing-facade", category: "sheathing", title: "Exterior wall sheathing", alt: "Yellow sheathing panels along a facade with a large open doorway" },
-  { id: "sahni-crew", category: "crew", title: "The SAHNI crew on site", alt: "Crew members wearing SAHNI safety vests walk toward a building under construction" },
+  { id: "sahni-crew", category: "crew", title: "Our crew on site", alt: "Crew members wearing SAHNI safety vests walk toward a building under construction" },
   { id: "curved-soffit-framing", category: "framing", title: "Curved soffit framing", alt: "Parallel metal channels under a curved overhang above a glazed entrance" },
   { id: "insulated-door-opening", category: "drywall", title: "Insulation around an opening", alt: "Insulated stud bays and partially installed drywall around a tall opening" },
   { id: "full-height-steel-framing", category: "framing", title: "Full-height steel framing", alt: "Tall steel stud walls on both sides of an unfinished interior passage" },

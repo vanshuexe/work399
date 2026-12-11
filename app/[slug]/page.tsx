@@ -7,11 +7,11 @@ import QuoteForm from "@/components/quote-form";
 import Projects from "@/components/projects";
 import JobsiteVideos from "@/components/jobsite-videos";
 import { ServiceIcon } from "@/components/service-icon";
-import { services } from "@/lib/content";
+import { companyName, ownerName, services } from "@/lib/content";
 import { workPhotoSrc } from "@/lib/work-photos";
 
 const pages: Record<string, { title: string; intro: string }> = {
-  about: { title: "About SAHNI", intro: "We’re an interior construction crew working on commercial and residential builds and renovations." },
+  about: { title: `About ${companyName}`, intro: `${ownerName} owns and operates ${companyName}, an interior construction company working on commercial and residential builds and renovations.` },
   services: { title: "Construction services", intro: "Framing, drywall, insulation, ceilings and specialty wall systems. Talk to us about one part of the job or the full interior scope." },
   projects: { title: "Past work", intro: "Photos and short videos of our work during construction." },
   updates: { title: "Site updates", intro: "Short clips from our jobsites." },
@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </article>)}
     </section>}
     {slug === "about" && <section className="section split-story about-story">
-      <div className="media-frame"><Image src={workPhotoSrc("sahni-crew")} alt="The SAHNI crew in safety vests walking onto a jobsite" fill sizes="(max-width: 800px) 90vw, 45vw" /></div>
+      <div className="media-frame"><Image src={workPhotoSrc("sahni-crew")} alt="Crew members in SAHNI safety vests walking onto a jobsite" fill sizes="(max-width: 800px) 90vw, 45vw" /></div>
       <div><h2>Working with your project team</h2>
         <p>We install steel stud framing, drywall, insulation, ceiling systems and specialty wall assemblies. We also take on repairs and restoration work.</p>
         <p>Share your plans and schedule so we can review the scope and coordinate with the other trades on site.</p>

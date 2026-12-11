@@ -1,3 +1,6 @@
+export const companyName = "VIJAY CONTRACTOR LTD";
+export const ownerName = "SAHNI";
+
 export const services = [
   { icon: "framing", title: "Steel stud framing", text: "Steel stud partitions, bulkheads and other framed assemblies built to your drawings." },
   { icon: "drywall", title: "Drywall & finishing", text: "Drywall supply and installation, including taping, mudding and finishing to prepare surfaces for paint or other finishes." },

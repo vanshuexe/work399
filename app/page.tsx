@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow, CTA, ProjectArrow } from "@/components/site";
 import { ServiceIcon } from "@/components/service-icon";
-import { services } from "@/lib/content";
+import { companyName, ownerName, services } from "@/lib/content";
 import { workPhotos, workPhotoSrc } from "@/lib/work-photos";
 
 const featured = ["interior-steel-studs", "exterior-sheathing-facade", "drywall-and-insulation"];
@@ -25,7 +25,7 @@ export default function Home() {
       <div className="hero-copy">
         <p className="eyebrow">Commercial & residential</p>
         <h1>Framing, drywall &amp; ceilings.</h1>
-        <p>SAHNI Contracting installs interior walls, ceilings and specialty systems for new builds and renovations.</p>
+        <p>{companyName} installs interior walls, ceilings and specialty systems for new builds and renovations.</p>
         <div className="hero-actions">
           <Link href="/contact" className="button">Request a quote <Arrow /></Link>
           <Link href="/projects" className="text-link">See our work <Arrow /></Link>
@@ -79,12 +79,12 @@ export default function Home() {
     </section>
 
     <section className="section split-story">
-      <div className="media-frame"><Image src={workPhotoSrc("sahni-crew")} alt="The SAHNI crew walking into a jobsite" fill sizes="(max-width: 800px) 90vw, 45vw" /></div>
+      <div className="media-frame"><Image src={workPhotoSrc("sahni-crew")} alt="Crew members in SAHNI safety vests walking into a jobsite" fill sizes="(max-width: 800px) 90vw, 45vw" /></div>
       <div>
         <p className="eyebrow">About us</p>
-        <h2>Meet the SAHNI crew</h2>
-        <p>We work from drawings and coordinate our framing, drywall and ceiling work with the other trades on site.</p>
-        <Link className="text-link" href="/about">About SAHNI <Arrow /></Link>
+        <h2>Meet the crew</h2>
+        <p>Led by {ownerName}, our owner-operator, we work from drawings and coordinate our framing, drywall and ceiling work with the other trades on site.</p>
+        <Link className="text-link" href="/about">About our company <Arrow /></Link>
       </div>
     </section>
     <section className="section home-context" aria-labelledby="quote-process-heading">

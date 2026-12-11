@@ -1,4 +1,4 @@
-# Vijay Contracting Ltd.
+# VIJAY CONTRACTOR LTD
 
 A custom Next.js App Router website with responsive layouts, six main pages, filterable capability gallery, accessible navigation and a quote form.
 
